@@ -636,7 +636,7 @@
     try{ window.umami&&umami.track('Nossa história',{marca:k}); }catch(_){}
   }
   function fechar(){ if(d.close) d.close(); else d.removeAttribute('open'); }
-  document.addEventListener('click',function(e){var b=e.target.closest('.hist'); if(b){e.preventDefault();abrir(b.dataset.h);}});
+  document.addEventListener('click',function(e){var b=e.target.closest('.hist, .brand-tile'); if(!b) return; var k=b.dataset.h||(b.getAttribute('href')||'').replace('#',''); if(H[k]){e.preventDefault();abrir(k);}});
   d.querySelector('.hist-x').addEventListener('click',fechar);
   d.addEventListener('click',function(e){ if(e.target===d) fechar(); });
 })();
